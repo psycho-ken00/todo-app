@@ -12,7 +12,8 @@ interface Props {
 
 function isOverdue(dueDate?: string): boolean {
   if (!dueDate) return false
-  return new Date(dueDate) < new Date(new Date().toDateString())
+  const today = new Date().toLocaleDateString('sv') // 'YYYY-MM-DD' in local timezone
+  return dueDate < today
 }
 
 export function TodoItem({ todo, onToggle, onEdit, onDelete }: Props) {

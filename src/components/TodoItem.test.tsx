@@ -48,4 +48,8 @@ describe('TodoItem', () => {
     render(<TodoItem todo={doneTodo} onToggle={noop} onEdit={noop} onDelete={noop} />)
     expect(screen.getByText('Buy groceries')).toHaveStyle({ textDecoration: 'line-through' })
   })
+
+  it.todo('calls onDelete when delete confirmed via Popconfirm')
+  // Skipped: Popconfirm portal rendering triggers ResizeObserver which is not available in JSDOM.
+  // To test this properly, either polyfill ResizeObserver in the test setup or use an e2e framework.
 })
