@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, it, expect, vi } from 'vitest'
 import { TodoList } from './TodoList'
 import type { Todo } from '../types'
@@ -25,5 +26,17 @@ describe('TodoList', () => {
   it('shows "no match" message when todos empty but allEmpty is false', () => {
     render(<TodoList todos={[]} allEmpty={false} onToggle={noop} onEdit={noop} onDelete={noop} />)
     expect(screen.getByText(/没有符合条件的任务/)).toBeInTheDocument()
+  })
+
+  it('shows clear filters button when onClearFilters is provided and allEmpty is false', () => {
+    render(<TodoList todos={[]} allEmpty={false} onToggle={noop} onEdit={noop} onDelete={noop} onClearFilters={noop} />)
+    expect(screen.getByRole('button', { name: /清除筛选条件/ })).toBeInTheDocument()
+  })
+
+  it('calls onClearFilters when clear button clicked', async () => {
+    const onClearFilters = vi.fn()
+    render(<TodoList todos={[]} allEmpty={false} onToggle={noop} onEdit={noop} onDelete={noop} onClearFilters={onClearFilters} />)
+    await userEvent.click(screen.getByRole('button', { name: /清除筛选条件/ }))
+    expect(onClearFilters).toHaveBeenCalledOnce()
   })
 })

@@ -39,7 +39,7 @@ describe('FilterBar', () => {
     expect(onFiltersChange).toHaveBeenCalledWith(expect.objectContaining({ category: '工作' }))
   })
 
-  it('shows error message when deleting category with todos', async () => {
+  it('calls onDeleteCategory when delete button clicked', async () => {
     const onDeleteCategory = vi.fn().mockReturnValue('该分类下还有 1 条任务，请先移动或删除这些任务')
     render(
       <FilterBar

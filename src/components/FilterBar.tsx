@@ -7,6 +7,7 @@ import { DEFAULT_CATEGORIES } from '../types'
 interface Props {
   filters: FilterState
   categories: string[]
+  /** Passed from parent for potential future use (e.g., badge counts per category). Not used in current rendering. */
   todos: Todo[]
   onFiltersChange: (filters: Partial<FilterState>) => void
   onAddCategory: (name: string) => void
@@ -78,9 +79,6 @@ export function FilterBar({ filters, categories, todos, onFiltersChange, onAddCa
       ),
     },
   ]
-
-  // Suppress unused variable warning — todos prop flows through for parent/test context
-  void todos
 
   return (
     <div style={{ background: '#fff', padding: '0 16px', borderRadius: 8, marginBottom: 16 }}>

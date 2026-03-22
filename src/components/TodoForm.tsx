@@ -15,17 +15,21 @@ export function TodoForm({ open, editingTodo, categories, onSubmit, onCancel }: 
   const [form] = Form.useForm()
 
   function handleOk() {
-    form.validateFields().then(values => {
-      onSubmit({
-        title: values.title,
-        description: values.description,
-        category: values.category,
-        priority: values.priority,
-        dueDate: values.dueDate ? values.dueDate.format('YYYY-MM-DD') : undefined,
-        completed: editingTodo?.completed ?? false,
+    form.validateFields()
+      .then(values => {
+        onSubmit({
+          title: values.title,
+          description: values.description,
+          category: values.category,
+          priority: values.priority,
+          dueDate: values.dueDate ? values.dueDate.format('YYYY-MM-DD') : undefined,
+          completed: editingTodo?.completed ?? false,
+        })
+        form.resetFields()
       })
-      form.resetFields()
-    })
+      .catch(() => {
+        // Validation errors are displayed inline by Ant Design
+      })
   }
 
   function handleCancel() {
