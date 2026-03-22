@@ -14,7 +14,7 @@ interface Props {
   onDeleteCategory: (name: string) => string | null
 }
 
-export function FilterBar({ filters, categories, todos, onFiltersChange, onAddCategory, onDeleteCategory }: Props) {
+export function FilterBar({ filters, categories, todos: _todos, onFiltersChange, onAddCategory, onDeleteCategory }: Props) {
   const [newCatName, setNewCatName] = useState('')
   const [addPopoverOpen, setAddPopoverOpen] = useState(false)
 
