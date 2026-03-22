@@ -12,7 +12,7 @@ const localStorageMock = (() => {
   }
 })()
 
-Object.defineProperty(window, 'localStorage', { value: localStorageMock })
+Object.defineProperty(window, 'localStorage', { value: localStorageMock, configurable: true })
 
 beforeEach(() => {
   localStorageMock.clear()

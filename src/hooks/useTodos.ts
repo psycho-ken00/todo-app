@@ -56,7 +56,7 @@ export function useTodos() {
     setTodos(prev => [todo, ...prev])
   }
 
-  function updateTodo(id: string, updates: Partial<Todo>) {
+  function updateTodo(id: string, updates: Omit<Partial<Todo>, 'id' | 'createdAt'>) {
     setTodos(prev => prev.map(t => t.id === id ? { ...t, ...updates } : t))
   }
 
